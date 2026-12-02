@@ -16,6 +16,15 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    // Team and test traffic carries traffic_type "internal" for the GA4 Internal
+    // Traffic filter. Same rule as app.pollenpal.com (webapp/app/lib/internalTraffic.ts):
+    // any host other than pollenpal.com, or the pp_internal=1 cookie the app sets on
+    // .pollenpal.com for team accounts. ?pp_internal=1 sets it, ?pp_internal=0 clears it.
+    (function(){try{var h=location.hostname,q=/[?&]pp_internal=([01])(&|$)/.exec(location.search),
+      d=/(^|\.)pollenpal\.com$/.test(h)?'; Domain=.pollenpal.com':'';
+      if(q){document.cookie='pp_internal='+(q[1]==='1'?'1; Max-Age=34560000':'; Max-Age=0')+'; Path=/; SameSite=Lax; Secure'+d;}
+      if(/(^|;\s*)pp_internal=1(;|$)/.test(document.cookie)||(h!=='pollenpal.com'&&h!=='www.pollenpal.com')){gtag('set',{traffic_type:'internal'});}
+    }catch(e){}})();
     gtag('config', 'G-2QSK1ZT47P');
   </script>
   <!-- End Google Analytics 4 -->
