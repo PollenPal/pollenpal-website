@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PollenPal</title>
+  <!-- NAHBE Louisville (Jan 7 to 9, 2027) table sign QR: pollenpal.com/nahbe.
+       Sends an iPhone or iPad to the App Store, an Android phone to Google Play
+       once PLAY_LIVE is true (until then to web sign-up), and anything else to
+       web sign-up with the NAHBE tags. The printed QR never changes; edit this
+       file to change where it goes.
+       GA4 never sees a store visit, so this page sends one nahbe_scan event
+       (with the platform) before it redirects. -->
+  <meta name="robots" content="noindex">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2QSK1ZT47P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2QSK1ZT47P', {
+      send_page_view: false,
+      campaign_source: 'nahbe', campaign_medium: 'qr',
+      campaign_name: 'nahbe-2027', campaign_content: 'table-sign'
+    });
+
+    (function () {
+      var PLAY_LIVE = false; // flip to true once the Play listing is public
+      var APP_STORE = 'https://apps.apple.com/us/app/pollenpal-beehive-management/id6810058576';
+      var PLAY = 'https://play.google.com/store/apps/details?id=com.pollenpal.mobile' +
+        '&referrer=utm_source%3Dnahbe%26utm_medium%3Dqr%26utm_campaign%3Dnahbe-2027%26utm_content%3Dtable-sign';
+      var WEB = 'https://app.pollenpal.com/signup?utm_source=nahbe&utm_medium=qr&utm_campaign=nahbe-2027&utm_content=table-sign';
+
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var android = /Android/i.test(ua);
+      var platform = ios ? 'ios' : (android ? 'android' : 'other');
+      var dest = ios ? APP_STORE : (android && PLAY_LIVE ? PLAY : WEB);
+      window.__ppNahbeDest = dest;
+
+      var gone = false;
+      function go() { if (!gone) { gone = true; location.replace(dest); } }
+      gtag('event', 'nahbe_scan', { platform: platform, transport_type: 'beacon', event_callback: go });
+      setTimeout(go, 800); // never wait on analytics
+    })();
+  </script>
+</head>
+<body>
+  <p>Taking you to PollenPal: <a id="dest" href="https://app.pollenpal.com/signup?utm_source=nahbe&amp;utm_medium=qr&amp;utm_campaign=nahbe-2027&amp;utm_content=table-sign">continue</a></p>
+  <script>document.getElementById('dest').href = window.__ppNahbeDest;</script>
+</body>
+</html>
