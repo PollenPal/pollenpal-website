@@ -12,11 +12,17 @@
        GA4 never sees a store visit, so this page sends one nahbe_scan event
        (with the platform) before it redirects. -->
   <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/logo-icon.png">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2QSK1ZT47P"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    // Team and test scans carry traffic_type "internal", same rule as the other
+    // pages: any host other than pollenpal.com, or the pp_internal=1 cookie.
+    (function(){try{var h=location.hostname;
+      if(/(^|;\s*)pp_internal=1(;|$)/.test(document.cookie)||(h!=='pollenpal.com'&&h!=='www.pollenpal.com')){gtag('set',{traffic_type:'internal'});}
+    }catch(e){}})();
     gtag('config', 'G-2QSK1ZT47P', {
       send_page_view: false,
       campaign_source: 'nahbe', campaign_medium: 'qr',
