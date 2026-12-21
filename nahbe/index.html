@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PollenPal</title>
   <!-- NAHBE Louisville (Jan 7 to 9, 2027) table sign QR: pollenpal.com/nahbe.
-       Sends an iPhone or iPad to the App Store, an Android phone to Google Play
-       once PLAY_LIVE is true (until then to web sign-up), and anything else to
-       web sign-up with the NAHBE tags. The printed QR never changes; edit this
-       file to change where it goes.
+       Sends an iPhone or iPad to the App Store, an Android phone to Google Play,
+       and anything else to web sign-up with the NAHBE tags. Setting PLAY_LIVE to
+       false sends Android phones back to web sign-up. The printed QR never
+       changes; edit this file to change where it goes.
        GA4 never sees a store visit, so this page sends one nahbe_scan event
        (with the platform) before it redirects. -->
   <meta name="robots" content="noindex">
@@ -30,7 +30,7 @@
     });
 
     (function () {
-      var PLAY_LIVE = false; // flip to true once the Play listing is public
+      var PLAY_LIVE = true; // Play listing public, checked 2026-12-21
       var APP_STORE = 'https://apps.apple.com/us/app/pollenpal-beehive-management/id6810058576';
       var PLAY = 'https://play.google.com/store/apps/details?id=com.pollenpal.mobile' +
         '&referrer=utm_source%3Dnahbe%26utm_medium%3Dqr%26utm_campaign%3Dnahbe-2027%26utm_content%3Dtable-sign';
