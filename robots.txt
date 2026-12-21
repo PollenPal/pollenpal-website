@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /investors
 Disallow: /investors.html
+
+Sitemap: https://pollenpal.com/sitemap.xml
