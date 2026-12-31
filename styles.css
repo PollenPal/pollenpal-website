@@ -1959,7 +1959,7 @@ sup.fn-ref a:hover { text-decoration: underline; }
    of a quarter of the badge height around each. Google's file carries its own clear
    space (564x168 badge inside 646x250), so the negative margin lines its edges up
    with Apple's. */
-.store-badges { --badge-h: 48px; display: flex; flex-wrap: wrap; gap: 14px; }
+.store-badges { --badge-h: 48px; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .store-badge { display: block; height: var(--badge-h); }
 .store-badge img { display: block; max-width: none; width: auto; height: var(--badge-h); }
 .store-badge-google { width: calc(var(--badge-h) * 564 / 168); }
@@ -1968,7 +1968,6 @@ sup.fn-ref a:hover { text-decoration: underline; }
   margin: calc(var(--badge-h) * -41 / 168);
 }
 .store-badge:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 3px; }
-.store-note { font-size: 15px; color: var(--ink-soft); margin: 28px 0 14px; }
 .site-footer .store-badges { --badge-h: 40px; gap: 12px; margin-top: 24px; }
 .site-footer .footer-legal { margin-top: 10px; font-size: 12px; line-height: 1.5; }
 @media print { .store-badges { display: none; } }
